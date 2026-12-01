@@ -23,7 +23,7 @@ No Remote syslog defined:
 {%- else %}
   {%- for loghost, values in loghost_dict.items() %}
     {%- if values.encrypted or values.relp %}
-Bad sub-option:
+Bad sub-option {{ loghost }}:
   test.fail_without_changes:
     - comment: |
         ----------------------------------------
