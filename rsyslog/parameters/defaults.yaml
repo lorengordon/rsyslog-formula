@@ -7,7 +7,6 @@ values:
   pkg:
     name: rsyslog
   rootgroup: root
-  config: '/etc/rsyslog'
   service:
     name: rsyslog
 ...
