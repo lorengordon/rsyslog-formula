@@ -10,8 +10,8 @@ rsyslog:
     #############################################################
 
     remote_hosts:
-      <REMOTE>:    # Fully-qualified domain name or IP of remot log-collector (e.g., 'loghost-tcp.myhost.com')
+      <REMOTE>:    # Fully-qualified domain name or IP of remote log-collector (e.g., 'loghost-tcp.myhost.com')
         protocol:  # Either of 'tcp' or 'udp'
-        port: 514  # The Port that the remote syslog serve is listening for events on
+        port: 514  # The Port that the remote syslog server is listening for events on
         encrypted: # Either of 'true' or 'false' (only 'false' currently supported)
         relp:      # Either of 'true' or 'false' (only 'false' currently supported)
