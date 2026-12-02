@@ -4,7 +4,8 @@
 {#- Get the `tplroot` from `tpldir` #}
 {%- set tplroot = tpldir.split('/')[0] %}
 {%- set sls_service_clean = tplroot ~ '.service.clean' %}
-{%- set loghost_dict = salt.pillar.get('rsyslog:lookup:remote_hosts', {}) %}
+{%- from tplroot ~ "/map.jinja" import mapdata as rsyslog with context %}
+{%- set loghost_dict = rsyslog.get('remote_hosts', {}) %}
 
 include:
   - {{ sls_service_clean }}
@@ -14,7 +15,7 @@ include:
 
 rsyslog-config-clean-{{ loghost }}-absent:
   file.absent:
-    - name: '/etc/rsyslog.d/{{ loghost }}.conf'
+    - name: '{{ rsyslog.config_dir }}/{{ loghost }}.conf'
     - require:
       - sls: {{ sls_service_clean }}
 {%- endfor %}

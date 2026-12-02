@@ -2,6 +2,11 @@ rsyslog:
 
   lookup:
 
+    # Optional. Directory for the per-host forwarding files. The default is
+    # /etc/rsyslog.d. It must already exist and be a directory that the main
+    # rsyslog configuration includes.
+    # config_dir: /etc/rsyslog.d
+
     #############################################################
     #
     # Parameters REQUIRED for configuring log-duplication to a

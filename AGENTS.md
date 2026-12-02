@@ -17,9 +17,9 @@ These rules always apply, even without the shared instructions:
 
 ### Purpose
 
-This formula installs and configures the rsyslog service as a client. Its main states are `rsyslog` (package, config, service) and `rsyslog.clean` (the reverse). The config state writes one `/etc/rsyslog.d/<host>.conf` file for each remote host in the pillar, using plain TCP or UDP. A host with `encrypted` or `relp` set makes the state fail, because those options are not supported. CI tests it on AlmaLinux 8 and 9.
+This formula installs and configures the rsyslog service as a client. Its main states are `rsyslog` (package, config, service) and `rsyslog.clean` (the reverse). The config state writes one `<config_dir>/<host>.conf` file (default `/etc/rsyslog.d`) for each entry in `remote_hosts`, using plain TCP or UDP. Both `remote_hosts` and `config_dir` come from `mapdata`, so they follow the `map.jinja` layering (usually `rsyslog:lookup` in pillar). A host with `encrypted` or `relp` set makes the state fail, because those options are not supported. CI tests it on AlmaLinux 8 and 9.
 
 ### Formula-specific files
 
-- `rsyslog/parameters/`: YAML defaults and per-OS values, loaded by `rsyslog/map.jinja` through `rsyslog/libmapstack.jinja`. The package name, service name, and config path come from these files.
+- `rsyslog/parameters/`: YAML defaults and per-OS values, loaded by `rsyslog/map.jinja` through `rsyslog/libmapstack.jinja`. The package name, service name, and `config_dir` come from these files.
 - `rsyslog/_mapdata/`: the `rsyslog._mapdata` state writes the loaded map data to `/tmp/salt_mapdata_dump.yaml`. `rsyslog/init.sls` does not include it.
